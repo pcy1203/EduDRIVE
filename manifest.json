@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "EduDRIVE",
+  "version": "1.0.0",
+  "description": "학생-AI 상호작용 로그 기반 프로그래밍 과제 학습 지원 (소크라테스식 튜터링 + 능동적 학습/개념 이해 분석).",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.openai.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "config.js",
+        "modules/prompts.js",
+        "modules/storage.js",
+        "modules/state.js",
+        "modules/dependency_guard.js",
+        "modules/dom_adapter.js",
+        "modules/analysis_engine.js",
+        "modules/panel.js",
+        "content.js"
+      ],
+      "css": ["panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["prompts/*.txt"],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ]
+    }
+  ]
+}
